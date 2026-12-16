@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f3ff">
+    <meta name="description" content="Predict Iris flower species using machine learning and four flower measurements.">
+    <title>Iris Bloom | Flower Classification</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+
+        <nav class="navbar">
+            <a href="/" class="brand">
+                <span class="brand-icon">&#x1F338;</span>
+                <span>Iris Bloom</span>
+            </a>
+            <span class="nav-label">MACHINE LEARNING PROJECT</span>
+        </nav>
+
+        <main>
+            <section class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">INTELLIGENT FLOWER RECOGNITION</span>
+                    <h1>Discover the beauty<br>of <span>Iris flowers.</span></h1>
+                    <p>
+                        Explore the world of Iris classification.
+                        Enter four flower measurements and let machine
+                        learning identify its species.
+                    </p>
+                    <div class="hero-tags">
+                        <span>AI Powered</span>
+                        <span>3 Flower Species</span>
+                        <span>Instant Prediction</span>
+                    </div>
+                </div>
+
+                <div class="flower-art" aria-label="Decorative flower illustration">
+                    <div class="flower-circle">
+                        <span>&#x1F33A;</span>
+                    </div>
+                    <span class="flower-caption">Nature meets technology</span>
+                </div>
+            </section>
+
+            <section class="workspace">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CLASSIFICATION TOOL</span>
+                        <h2>Flower measurements</h2>
+                        <p>Enter the dimensions in centimeters (cm).</p>
+                    </div>
+                    <span class="step-label">01 / INPUT</span>
+                </div>
+
+                <div class="card">
+                    <form id="predictionForm">
+
+                        <div class="input-grid">
+
+                            <div class="form-group">
+                                <label for="sepal_length">Sepal Length</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="sepal_length"
+                                        step="any" min="0.1"
+                                        placeholder="e.g. 5.1" required>
+                                    <span>cm</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sepal_width">Sepal Width</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="sepal_width"
+                                        step="any" min="0.1"
+                                        placeholder="e.g. 3.5" required>
+                                    <span>cm</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="petal_length">Petal Length</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="petal_length"
+                                        step="any" min="0.1"
+                                        placeholder="e.g. 1.4" required>
+                                    <span>cm</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="petal_width">Petal Width</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="petal_width"
+                                        step="any" min="0.1"
+                                        placeholder="e.g. 0.2" required>
+                                    <span>cm</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="sample-section">
+                            <span>Try sample measurements</span>
+                            <div class="sample-buttons">
+                                <button type="button" class="sample-btn"
+                                    data-values="5.1,3.5,1.4,0.2">
+                                    Setosa
+                                </button>
+                                <button type="button" class="sample-btn"
+                                    data-values="6.0,2.9,4.5,1.5">
+                                    Versicolor
+                                </button>
+                                <button type="button" class="sample-btn"
+                                    data-values="6.5,3.0,5.5,2.0">
+                                    Virginica
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button type="submit" id="predictBtn" class="predict-btn">
+                                Predict Species <span>&#8594;</span>
+                            </button>
+                            <button type="reset" id="resetBtn" class="reset-btn">
+                                Reset
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <p id="error" class="error" role="alert"></p>
+                </div>
+            </section>
+
+            <section id="result" class="result hidden" aria-live="polite">
+                <div class="result-header">
+                    <div>
+                        <span class="eyebrow">ANALYSIS COMPLETE</span>
+                        <h2>Prediction result</h2>
+                    </div>
+                    <span class="success-label">&#10003; Successful</span>
+                </div>
+
+                <div class="prediction-card">
+                    <div class="prediction-icon">&#x1F338;</div>
+                    <div>
+                        <span class="prediction-caption">IDENTIFIED SPECIES</span>
+                        <h3 id="prediction"></h3>
+                    </div>
+                </div>
+
+                <div class="probability-section">
+                    <h3>Prediction probabilities</h3>
+                    <p>Model confidence scores for each species.</p>
+                    <div id="probabilities"></div>
+                </div>
+            </section>
+
+            <section class="species-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">THE IRIS FAMILY</span>
+                        <h2>Three species. One model.</h2>
+                        <p>The model distinguishes between these three Iris species.</p>
+                    </div>
+                </div>
+
+                <div class="species-grid">
+                    <div class="species-card">
+                        <div class="species-emoji">&#x1F33C;</div>
+                        <h3>Iris Setosa</h3>
+                        <p>Known for its relatively small petals.</p>
+                    </div>
+
+                    <div class="species-card">
+                        <div class="species-emoji">&#x1F338;</div>
+                        <h3>Iris Versicolor</h3>
+                        <p>Recognized by its intermediate flower dimensions.</p>
+                    </div>
+
+                    <div class="species-card">
+                        <div class="species-emoji">&#x1F3F5;</div>
+                        <h3>Iris Virginica</h3>
+                        <p>Generally has larger petal dimensions.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Iris Bloom &copy; 2026 | Machine Learning Flower Classification</p>
+            <span>Built with Python &amp; FastAPI</span>
+        </footer>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

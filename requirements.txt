@@ -2,3 +2,7 @@ numpy
 pandas
 joblib
 seaborn
+fastapi
+uvicorn
+jinja2
+python-multipart
